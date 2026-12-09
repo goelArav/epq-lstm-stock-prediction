@@ -4,12 +4,16 @@ Code for my Extended Project Qualification (EPQ): *Designing a code to predict s
 
 The project builds a full machine learning pipeline: it downloads Apple (AAPL) stock data, prepares it, trains an LSTM model, and evaluates a 30-day closing price forecast against real prices.
 
+The full write-up (research, design, development and evaluation) is in [`report/EPQ_Project_Report.pdf`](report/EPQ_Project_Report.pdf).
+
 ## Repository structure
 
 ```
 ├── final_model.py              # Final model: stacked, multivariate LSTM with direct multi-step forecasting
-└── primary_design/
-    └── iterative_lstm.py       # Earlier design: univariate LSTM with iterative forecasting
+├── primary_design/
+│   └── iterative_lstm.py       # Earlier design: univariate LSTM with iterative forecasting
+└── report/
+    └── EPQ_Project_Report.pdf  # Full EPQ report
 ```
 
 ## Final model
