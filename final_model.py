@@ -117,6 +117,32 @@ actual_values = test_data['Close'].values[:n_compare]
 predicted_values = forecast_inverted[:n_compare]
 mse = mean_squared_error(actual_values, predicted_values)
 print("Mean Squared Error:", mse)
+print("LSTM RMSE:", np.sqrt(mse))
+
+# -------------------------------
+# Naive Baseline: hold the last known close flat
+# -------------------------------
+# A fair benchmark for a 30-day forecast made on the last training day:
+# assume the price stays at the last observed close for every forecast day.
+last_close = float(np.asarray(data['Close']).flatten()[-1])
+baseline_values = np.full(n_compare, last_close)
+baseline_mse = mean_squared_error(actual_values, baseline_values)
+print("Naive baseline MSE:", baseline_mse)
+print("Naive baseline RMSE:", np.sqrt(baseline_mse))
+print("LSTM beats flat baseline:", mse < baseline_mse)
+
+# -------------------------------
+# Naive Baseline 2: previous close, day by day
+# -------------------------------
+# Predicts each day's close as the actual close of the day before.
+# This baseline sees the real price every day, so it is a much harder
+# benchmark than a 30-day forecast made from a single starting point.
+actual_flat = actual_values.flatten()
+prev_close_values = np.concatenate([[last_close], actual_flat[:-1]])
+prev_mse = mean_squared_error(actual_flat, prev_close_values)
+print("Previous-close baseline MSE:", prev_mse)
+print("Previous-close baseline RMSE:", np.sqrt(prev_mse))
+print("LSTM beats previous-close baseline:", mse < prev_mse)
 
 # -------------------------------
 # Visualisation: Forecast vs Actual
@@ -128,6 +154,7 @@ actual_df = pd.DataFrame(actual_values, index=forecast_dates[:n_compare], column
 plt.figure(figsize=(10, 5))
 plt.plot(actual_df, label='Actual Close Prices', linestyle='-')
 plt.plot(forecast_df, label='30-Day Direct Forecast', linestyle='--')
+plt.plot(actual_df.index, baseline_values, label='Naive Baseline (last close)', linestyle=':')
 plt.xlabel('Date')
 plt.ylabel('Stock Price')
 plt.legend()
