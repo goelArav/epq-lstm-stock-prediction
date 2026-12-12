@@ -34,7 +34,7 @@ The full write-up (research, design, development and evaluation) is in [`report/
 | Lookback period | 120   |
 | Forecast length | 30    |
 
-**Result:** mean squared error of **18.9** on the 30-day test forecast. The best primary design scored 61.3.
+**Result:** mean squared error of 18.9 (RMSE $4.35) on the 30-day test forecast, beating a flat last-close baseline (36.3) but not a day-by-day previous-close baseline (6.1). The best primary design scored 61.3.
 
 ## How the design developed
 
